@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v2';
+const CACHE_VERSION = 'v3';
 const CACHE_NAME = `sip-calc-${CACHE_VERSION}`;
 
 const ASSETS = [
@@ -22,7 +22,6 @@ const ASSETS = [
   './assets/icon-512.png'
 ];
 
-// External CDN assets (cache on first use)
 const CDN_ASSETS = [
   'https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js',
   'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js',
@@ -49,11 +48,8 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
-
-  // Ignore non-GET
   if (e.request.method !== 'GET') return;
 
-  // CDN: cache-first
   if (CDN_ASSETS.some(a => e.request.url.startsWith(a))) {
     e.respondWith(
       caches.match(e.request).then(cached =>
@@ -67,7 +63,6 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // Same-origin: network-first with cache fallback
   if (url.origin === location.origin) {
     e.respondWith(
       fetch(e.request)
