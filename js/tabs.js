@@ -1,5 +1,3 @@
-/* Tab switching + input/slider sync */
-
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
