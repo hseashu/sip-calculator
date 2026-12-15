@@ -3,6 +3,9 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
+
+      btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+
       document.querySelectorAll('.tab-content').forEach(c => c.style.display = 'none');
       document.getElementById(`tab${btn.dataset.tab}`).style.display = 'block';
       window.updateCalculations();
