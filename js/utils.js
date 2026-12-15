@@ -1,4 +1,3 @@
-/* Shared constants + helpers */
 window.SIP = window.SIP || {};
 window.SIP.INFLATION = 0.06;
 
@@ -21,5 +20,5 @@ window.showToast = function (msg) {
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(_toastTimer);
-  _toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+  _toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
 };
