@@ -1,9 +1,3 @@
-/* ============================================================
-   Premium PDF & Image Export
-   - Beautiful branded export card
-   - Uses html2canvas + jsPDF
-   ============================================================ */
-
 window.__buildExportCard = function (tab) {
   const titles = {
     1: 'SIP Returns',
@@ -14,7 +8,6 @@ window.__buildExportCard = function (tab) {
   const title = titles[tab] || 'SIP Calculation';
   const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
 
-  // Read result values from DOM
   let rows = [];
   if (tab === 1) {
     rows = [
@@ -59,7 +52,7 @@ window.__buildExportCard = function (tab) {
   const bg = isDark
     ? 'linear-gradient(135deg, #0b1020 0%, #1a0f2e 50%, #0a1a2e 100%)'
     : 'linear-gradient(135deg, #eef2ff 0%, #fce7f3 50%, #e0f2fe 100%)';
-  const cardBg = isDark ? 'rgba(22,27,51,0.92)' : 'rgba(255,255,255,0.95)';
+  const cardBg = isDark ? 'rgba(15,20,42,0.92)' : 'rgba(255,255,255,0.95)';
   const textColor = isDark ? '#f1f5f9' : '#0f172a';
   const softColor = isDark ? '#cbd5e1' : '#475569';
   const borderColor = isDark ? 'rgba(124,58,237,0.35)' : 'rgba(124,58,237,0.15)';
@@ -129,7 +122,6 @@ window.__buildExportCard = function (tab) {
     </div>
   `;
 
-  // Render offscreen
   const wrap = document.createElement('div');
   wrap.style.position = 'fixed';
   wrap.style.left = '-99999px';
@@ -139,7 +131,6 @@ window.__buildExportCard = function (tab) {
   return wrap.firstElementChild;
 };
 
-/* ---------- IMAGE EXPORT ---------- */
 window.exportAsImage = async function (tab) {
   if (typeof html2canvas === 'undefined') {
     showToast('Image library loading... try again');
@@ -172,7 +163,6 @@ window.exportAsImage = async function (tab) {
   }
 };
 
-/* ---------- PDF EXPORT ---------- */
 window.exportAsPDF = async function (tab) {
   if (typeof html2canvas === 'undefined' || !window.jspdf) {
     showToast('PDF library loading... try again');
@@ -190,17 +180,12 @@ window.exportAsPDF = async function (tab) {
     card.parentElement.remove();
 
     const { jsPDF } = window.jspdf;
-    const pdf = new jsPDF({
-      orientation: 'portrait',
-      unit: 'pt',
-      format: 'a4'
-    });
+    const pdf = new jsPDF({ orientation: 'portrait', unit: 'pt', format: 'a4' });
 
     const pageWidth = pdf.internal.pageSize.getWidth();
     const pageHeight = pdf.internal.pageSize.getHeight();
     const imgRatio = canvas.height / canvas.width;
 
-    // Fit image to A4 with margin
     const margin = 40;
     const maxW = pageWidth - margin * 2;
     const maxH = pageHeight - margin * 2;
