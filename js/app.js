@@ -1,5 +1,3 @@
-/* Main init + orchestration */
-
 window.updateCalculations = function () {
   const activeTab = document.querySelector('.tab-btn.active')?.dataset.tab;
   if (!activeTab) return;
@@ -35,23 +33,23 @@ window.resetForm = function (tab) {
     set('lumpReturn', 12); set('lumpReturnSlider', 12);
   }
   window.updateCalculations();
+  showToast('Reset done ✅');
 };
 
 window.addEventListener('load', () => {
-  // Tab 1
   syncInputSlider('sipAmount', 'sipSlider', 'sipValue', v => `₹${v.toLocaleString('en-IN')}`);
   syncInputSlider('tenureYears', 'tenureSlider', 'tenureValue', v => `${v} Years`);
   syncInputSlider('returnRate', 'returnSlider', 'returnValue', v => `${v}%`);
-  // Tab 2
+
   syncInputSlider('targetAmount', 'targetSlider', 'targetValue', v => `₹${(v / 1e7).toFixed(1)} Cr`);
   syncInputSlider('targetTenure', 'targetTenureSlider', 'targetTenureValue', v => `${v} Years`);
   syncInputSlider('targetReturn', 'targetReturnSlider', 'targetReturnValue', v => `${v}%`);
-  // Tab 3
+
   syncInputSlider('initialSIP', 'initialSIPSlider', 'initialSIPValue', v => `₹${v.toLocaleString('en-IN')}`);
   syncInputSlider('stepUpPercent', 'stepUpSlider', 'stepUpValue', v => `${v}%`);
   syncInputSlider('stepReturn', 'stepReturnSlider', 'stepReturnValue', v => `${v}%`);
   syncInputSlider('stepTarget', 'stepTargetSlider', 'stepTargetValue', v => `₹${(v / 1e7).toFixed(1)} Cr`);
-  // Tab 4
+
   syncInputSlider('lumpAmount', 'lumpSlider', 'lumpValue', v => `₹${v.toLocaleString('en-IN')}`);
   syncInputSlider('lumpTenure', 'lumpTenureSlider', 'lumpTenureValue', v => `${v} Years`);
   syncInputSlider('lumpReturn', 'lumpReturnSlider', 'lumpReturnValue', v => `${v}%`);
@@ -61,9 +59,4 @@ window.addEventListener('load', () => {
   });
 
   window.updateCalculations();
-
-  // Register service worker (PWA) — optional
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./service-worker.js').catch(() => {});
-  }
 });
