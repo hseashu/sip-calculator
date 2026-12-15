@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>SIP Calculator — Free SIP, Target & Step-up Planner | Tech_Ashu</title>
+<meta name="description" content="Free SIP calculator with target planner, step-up SIP, lumpsum, inflation-adjusted returns and yearly breakdown. By Tech_Ashu."/>
+<meta name="theme-color" content="#6366f1"/>
+<link rel="canonical" href="https://siptechashu.blogspot.com/"/>
+
+<meta property="og:title" content="SIP Calculator — Free SIP Planner by Tech_Ashu"/>
+<meta property="og:description" content="Calculate SIP returns, target corpus, step-up SIP with yearly breakdown."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://siptechashu.blogspot.com/"/>
+<meta property="og:image" content="./assets/og-image.png"/>
+
+<link rel="icon" type="image/svg+xml" href="./assets/favicon.svg"/>
+<link rel="manifest" href="./manifest.webmanifest"/>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SIP Calculator",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+  "author": { "@type": "Person", "name": "Tech_Ashu" }
+}
+</script>
+
+<link rel="stylesheet" href="./css/base.css"/>
+<link rel="stylesheet" href="./css/layout.css"/>
+<link rel="stylesheet" href="./css/components.css"/>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+
+<div class="container">
+
+<header>
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+  <h1>SIP Calculator</h1>
+  <div class="byline">By Tech_Ashu</div>
+</header>
+
+<div class="tabs" role="tablist">
+  <button class="tab-btn active" data-tab="1" role="tab">SIP Returns</button>
+  <button class="tab-btn" data-tab="2" role="tab">Target Planner</button>
+  <button class="tab-btn" data-tab="3" role="tab">Step-up SIP</button>
+  <button class="tab-btn" data-tab="4" role="tab">Lumpsum</button>
+</div>
+
+<!-- TAB 1 -->
+<div class="card tab-content" id="tab1" style="display:block;">
+  <div class="form-group">
+    <label for="sipAmount">Monthly SIP Amount (₹)</label>
+    <div class="input-wrapper">
+      <span class="rupee-symbol">₹</span>
+      <input type="number" id="sipAmount" min="500" max="500000" value="10000" step="500">
+    </div>
+    <input type="range" id="sipSlider" min="500" max="200000" value="10000" step="500">
+    <div class="value-display" id="sipValue">₹10,000</div>
+  </div>
+  <div class="form-group">
+    <label for="tenureYears">Investment Period (Years)</label>
+    <input type="number" id="tenureYears" min="1" max="40" value="10" step="1">
+    <input type="range" id="tenureSlider" min="1" max="40" value="10" step="1">
+    <div class="value-display" id="tenureValue">10 Years</div>
+  </div>
+  <div class="form-group">
+    <label for="returnRate">Expected Annual Return (%)</label>
+    <input type="number" id="returnRate" min="1" max="25" value="12" step="0.5">
+    <input type="range" id="returnSlider" min="1" max="25" value="12" step="0.5">
+    <div class="value-display" id="returnValue">12%</div>
+  </div>
+  <div class="result-box">
+    <div class="result-item"><span class="result-label">Total Invested</span><span class="result-value" id="totalInvested">—</span></div>
+    <div class="result-item"><span class="result-label">Estimated Maturity Value</span><span class="result-value" id="maturityValue">—</span></div>
+    <div class="result-item"><span class="result-label">Wealth Gained</span><span class="result-value" id="wealthGained">—</span></div>
+    <div class="result-item"><span class="result-label">Inflation-Adjusted (Real) Value</span><span class="result-value" id="realValue">—</span></div>
+  </div>
+  <div class="chart-wrap"><canvas id="pieChart"></canvas></div>
+  <div class="year-table-wrap">
+    <table id="yearTable1">
+      <thead><tr><th>Year</th><th>Invested</th><th>Value</th><th>Gain</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="buttons-row">
+    <button class="share-btn" onclick="shareResults(1)">Share Result</button>
+    <button class="reset-btn" onclick="resetForm('tab1')">Reset</button>
+  </div>
+</div>
+
+<!-- TAB 2 -->
+<div class="card tab-content" id="tab2" style="display:none;">
+  <div class="form-group">
+    <label for="targetAmount">Target Corpus (₹)</label>
+    <div class="input-wrapper">
+      <span class="rupee-symbol">₹</span>
+      <input type="number" id="targetAmount" min="100000" max="100000000" value="5000000" step="100000">
+    </div>
+    <input type="range" id="targetSlider" min="100000" max="50000000" value="5000000" step="100000">
+    <div class="value-display" id="targetValue">₹0.5 Cr</div>
+  </div>
+  <div class="form-group">
+    <label for="targetTenure">Investment Period (Years)</label>
+    <input type="number" id="targetTenure" min="1" max="40" value="15" step="1">
+    <input type="range" id="targetTenureSlider" min="1" max="40" value="15" step="1">
+    <div class="value-display" id="targetTenureValue">15 Years</div>
+  </div>
+  <div class="form-group">
+    <label for="targetReturn">Expected Annual Return (%)</label>
+    <input type="number" id="targetReturn" min="1" max="25" value="12" step="0.5">
+    <input type="range" id="targetReturnSlider" min="1" max="25" value="12" step="0.5">
+    <div class="value-display" id="targetReturnValue">12%</div>
+  </div>
+  <div class="result-box">
+    <div class="result-item"><span class="result-label">Required Monthly SIP</span><span class="result-value" id="requiredSIP">—</span></div>
+    <div class="result-item"><span class="result-label">Total Investment</span><span class="result-value" id="targetInvested">—</span></div>
+    <div class="result-item"><span class="result-label">Expected Wealth Gain</span><span class="result-value" id="targetGain">—</span></div>
+  </div>
+  <div class="buttons-row">
+    <button class="share-btn" onclick="shareResults(2)">Share Result</button>
+    <button class="reset-btn" onclick="resetForm('tab2')">Reset</button>
+  </div>
+</div>
+
+<!-- TAB 3 -->
+<div class="card tab-content" id="tab3" style="display:none;">
+  <div class="form-group">
+    <label for="initialSIP">Initial Monthly SIP (₹)</label>
+    <div class="input-wrapper">
+      <span class="rupee-symbol">₹</span>
+      <input type="number" id="initialSIP" min="1000" max="100000" value="10000" step="1000">
+    </div>
+    <input type="range" id="initialSIPSlider" min="1000" max="50000" value="10000" step="1000">
+    <div class="value-display" id="initialSIPValue">₹10,000</div>
+  </div>
+  <div class="form-group">
+    <label for="stepUpPercent">Annual Step-up (%)</label>
+    <input type="number" id="stepUpPercent" min="0" max="30" value="10" step="1">
+    <input type="range" id="stepUpSlider" min="0" max="30" value="10" step="1">
+    <div class="value-display" id="stepUpValue">10%</div>
+  </div>
+  <div class="form-group">
+    <label for="stepReturn">Expected Return (% p.a.)</label>
+    <input type="number" id="stepReturn" min="1" max="25" value="12" step="0.5">
+    <input type="range" id="stepReturnSlider" min="1" max="25" value="12" step="0.5">
+    <div class="value-display" id="stepReturnValue">12%</div>
+  </div>
+  <div class="form-group">
+    <label for="stepTarget">Target Corpus (₹)</label>
+    <div class="input-wrapper">
+      <span class="rupee-symbol">₹</span>
+      <input type="number" id="stepTarget" min="100000" max="100000000" value="10000000" step="500000">
+    </div>
+    <input type="range" id="stepTargetSlider" min="100000" max="50000000" value="10000000" step="500000">
+    <div class="value-display" id="stepTargetValue">₹1.0 Cr</div>
+  </div>
+  <div class="result-box">
+    <div class="result-item"><span class="result-label">Required Tenure</span><span class="result-value" id="stepTenure">—</span></div>
+    <div class="result-item"><span class="result-label">Total Invested</span><span class="result-value" id="stepInvested">—</span></div>
+    <div class="result-item"><span class="result-label">Final Corpus</span><span class="result-value" id="stepCorpus">—</span></div>
+  </div>
+  <p class="note">Approximate calculation (yearly step-up at start of year)</p>
+  <div class="buttons-row">
+    <button class="share-btn" onclick="shareResults(3)">Share Result</button>
+    <button class="reset-btn" onclick="resetForm('tab3')">Reset</button>
+  </div>
+</div>
+
+<!-- TAB 4 -->
+<div class="card tab-content" id="tab4" style="display:none;">
+  <div class="form-group">
+    <label for="lumpAmount">Lumpsum Amount (₹)</label>
+    <div class="input-wrapper">
+      <span class="rupee-symbol">₹</span>
+      <input type="number" id="lumpAmount" min="1000" max="100000000" value="100000" step="1000">
+    </div>
+    <input type="range" id="lumpSlider" min="1000" max="50000000" value="100000" step="1000">
+    <div class="value-display" id="lumpValue">₹1,00,000</div>
+  </div>
+  <div class="form-group">
+    <label for="lumpTenure">Investment Period (Years)</label>
+    <input type="number" id="lumpTenure" min="1" max="40" value="10" step="1">
+    <input type="range" id="lumpTenureSlider" min="1" max="40" value="10" step="1">
+    <div class="value-display" id="lumpTenureValue">10 Years</div>
+  </div>
+  <div class="form-group">
+    <label for="lumpReturn">Expected Annual Return (%)</label>
+    <input type="number" id="lumpReturn" min="1" max="25" value="12" step="0.5">
+    <input type="range" id="lumpReturnSlider" min="1" max="25" value="12" step="0.5">
+    <div class="value-display" id="lumpReturnValue">12%</div>
+  </div>
+  <div class="result-box">
+    <div class="result-item"><span class="result-label">Total Invested</span><span class="result-value" id="lumpInvested">—</span></div>
+    <div class="result-item"><span class="result-label">Maturity Value</span><span class="result-value" id="lumpMaturity">—</span></div>
+    <div class="result-item"><span class="result-label">Wealth Gained</span><span class="result-value" id="lumpGain">—</span></div>
+  </div>
+  <div class="buttons-row">
+    <button class="share-btn" onclick="shareResults(4)">Share Result</button>
+    <button class="reset-btn" onclick="resetForm('tab4')">Reset</button>
+  </div>
+</div>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<!-- Scripts: order matters -->
+<script src="./js/utils.js" defer></script>
+<script src="./js/theme.js" defer></script>
+<script src="./js/charts.js" defer></script>
+<script src="./js/calc.js" defer></script>
+<script src="./js/share.js" defer></script>
+<script src="./js/tabs.js" defer></script>
+<script src="./js/app.js" defer></script>
+</body>
+  </html>
