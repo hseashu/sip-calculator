@@ -1,4 +1,3 @@
-/* ========== TAB 1: SIP ========== */
 window.calculateSIP = function () {
   const P = parseFloat(document.getElementById('sipAmount').value) || 0;
   const years = parseFloat(document.getElementById('tenureYears').value) || 0;
@@ -21,7 +20,6 @@ window.calculateSIP = function () {
   document.getElementById('wealthGained').textContent = formatINR(gain);
   document.getElementById('realValue').textContent = formatINR(realFV);
 
-  // Yearly breakdown
   const tbody = document.querySelector('#yearTable1 tbody');
   if (tbody) {
     tbody.innerHTML = '';
@@ -42,7 +40,6 @@ window.calculateSIP = function () {
   window.renderPieChart(invested, gain);
 };
 
-/* ========== TAB 2: Target Planner ========== */
 window.calculateRequiredSIP = function () {
   const FV = parseFloat(document.getElementById('targetAmount').value) || 0;
   const n = (parseFloat(document.getElementById('targetTenure').value) || 0) * 12;
@@ -64,7 +61,6 @@ window.calculateRequiredSIP = function () {
   document.getElementById('targetGain').textContent = formatINR(gain);
 };
 
-/* ========== TAB 3: Step-up SIP ========== */
 window.calculateStepUpSIP = function () {
   let P = parseFloat(document.getElementById('initialSIP').value) || 1000;
   const step = parseFloat(document.getElementById('stepUpPercent').value) || 0;
@@ -101,7 +97,6 @@ window.calculateStepUpSIP = function () {
   document.getElementById('stepCorpus').textContent = formatINR(fv);
 };
 
-/* ========== TAB 4: Lumpsum ========== */
 window.calculateLumpsum = function () {
   const P = parseFloat(document.getElementById('lumpAmount').value) || 0;
   const years = parseFloat(document.getElementById('lumpTenure').value) || 0;
