@@ -34,19 +34,16 @@ window.shareResults = async function (tab) {
 
   message += '\nhttps://siptechashu.blogspot.com/';
 
-  // Prefer native share on mobile
   if (navigator.share) {
     try {
       await navigator.share({ title: 'SIP Calculator', text: message });
       return;
-    } catch (err) {
-      // user cancelled — fall through to copy
-    }
+    } catch (err) { /* cancelled */ }
   }
 
   try {
     await navigator.clipboard.writeText(message);
-    showToast('Result copied to clipboard!');
+    showToast('Result copied to clipboard! 📋');
   } catch {
     showToast("Couldn't copy. Please copy manually.");
   }
