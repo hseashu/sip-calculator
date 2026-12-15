@@ -4,8 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 <title>SIP Calculator — Free SIP, Target & Step-up Planner | Tech_Ashu</title>
-<meta name="description" content="Free SIP calculator with target planner, step-up SIP, lumpsum, inflation-adjusted returns and yearly breakdown. By Tech_Ashu."/>
-<meta name="theme-color" content="#6366f1"/>
+<meta name="description" content="Free SIP calculator with target planner, step-up SIP, lumpsum, inflation-adjusted returns, yearly breakdown, PDF & image export. By_Ashu."/>
+<meta name="theme-color" content="#7c3aed"/>
 <link rel="canonical" href="https://siptechashu.blogspot.com/"/>
 
 <meta property="og:title" content="SIP Calculator — Free SIP Planner by Tech_Ashu"/>
@@ -15,6 +15,7 @@
 <meta property="og:image" content="./assets/og-image.png"/>
 
 <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg"/>
+<link rel="apple-touch-icon" href="./assets/icon-192.png"/>
 <link rel="manifest" href="./manifest.webmanifest"/>
 
 <script type="application/ld+json">
@@ -34,15 +35,25 @@
 <link rel="stylesheet" href="./css/components.css"/>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
 </head>
 <body>
+
+<!-- Ambient animated background -->
+<div class="bg-orbs" aria-hidden="true">
+  <span></span><span></span><span></span>
+</div>
 
 <div class="container">
 
 <header>
-  <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+  <div class="header-top">
+    <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+    <button class="icon-btn install-btn" id="installBtn" aria-label="Install app" hidden>⬇️</button>
+  </div>
   <h1>SIP Calculator</h1>
-  <div class="byline">By_Ashu</div>
+  <div class="byline">By Tech_Ashu</div>
 </header>
 
 <div class="tabs" role="tablist">
@@ -75,7 +86,7 @@
     <input type="range" id="returnSlider" min="1" max="25" value="12" step="0.5">
     <div class="value-display" id="returnValue">12%</div>
   </div>
-  <div class="result-box">
+  <div class="result-box" id="resultBox1">
     <div class="result-item"><span class="result-label">Total Invested</span><span class="result-value" id="totalInvested">—</span></div>
     <div class="result-item"><span class="result-label">Estimated Maturity Value</span><span class="result-value" id="maturityValue">—</span></div>
     <div class="result-item"><span class="result-label">Wealth Gained</span><span class="result-value" id="wealthGained">—</span></div>
@@ -89,8 +100,10 @@
     </table>
   </div>
   <div class="buttons-row">
-    <button class="share-btn" onclick="shareResults(1)">Share Result</button>
-    <button class="reset-btn" onclick="resetForm('tab1')">Reset</button>
+    <button class="share-btn" onclick="shareResults(1)">📤 Share</button>
+    <button class="export-img-btn" onclick="exportAsImage(1)">🖼️ Image</button>
+    <button class="export-pdf-btn" onclick="exportAsPDF(1)">📄 PDF</button>
+    <button class="reset-btn" onclick="resetForm('tab1')">🔄 Reset</button>
   </div>
 </div>
 
@@ -117,14 +130,16 @@
     <input type="range" id="targetReturnSlider" min="1" max="25" value="12" step="0.5">
     <div class="value-display" id="targetReturnValue">12%</div>
   </div>
-  <div class="result-box">
+  <div class="result-box" id="resultBox2">
     <div class="result-item"><span class="result-label">Required Monthly SIP</span><span class="result-value" id="requiredSIP">—</span></div>
     <div class="result-item"><span class="result-label">Total Investment</span><span class="result-value" id="targetInvested">—</span></div>
     <div class="result-item"><span class="result-label">Expected Wealth Gain</span><span class="result-value" id="targetGain">—</span></div>
   </div>
   <div class="buttons-row">
-    <button class="share-btn" onclick="shareResults(2)">Share Result</button>
-    <button class="reset-btn" onclick="resetForm('tab2')">Reset</button>
+    <button class="share-btn" onclick="shareResults(2)">📤 Share</button>
+    <button class="export-img-btn" onclick="exportAsImage(2)">🖼️ Image</button>
+    <button class="export-pdf-btn" onclick="exportAsPDF(2)">📄 PDF</button>
+    <button class="reset-btn" onclick="resetForm('tab2')">🔄 Reset</button>
   </div>
 </div>
 
@@ -160,15 +175,17 @@
     <input type="range" id="stepTargetSlider" min="100000" max="50000000" value="10000000" step="500000">
     <div class="value-display" id="stepTargetValue">₹1.0 Cr</div>
   </div>
-  <div class="result-box">
+  <div class="result-box" id="resultBox3">
     <div class="result-item"><span class="result-label">Required Tenure</span><span class="result-value" id="stepTenure">—</span></div>
     <div class="result-item"><span class="result-label">Total Invested</span><span class="result-value" id="stepInvested">—</span></div>
     <div class="result-item"><span class="result-label">Final Corpus</span><span class="result-value" id="stepCorpus">—</span></div>
   </div>
   <p class="note">Approximate calculation (yearly step-up at start of year)</p>
   <div class="buttons-row">
-    <button class="share-btn" onclick="shareResults(3)">Share Result</button>
-    <button class="reset-btn" onclick="resetForm('tab3')">Reset</button>
+    <button class="share-btn" onclick="shareResults(3)">📤 Share</button>
+    <button class="export-img-btn" onclick="exportAsImage(3)">🖼️ Image</button>
+    <button class="export-pdf-btn" onclick="exportAsPDF(3)">📄 PDF</button>
+    <button class="reset-btn" onclick="resetForm('tab3')">🔄 Reset</button>
   </div>
 </div>
 
@@ -195,27 +212,30 @@
     <input type="range" id="lumpReturnSlider" min="1" max="25" value="12" step="0.5">
     <div class="value-display" id="lumpReturnValue">12%</div>
   </div>
-  <div class="result-box">
+  <div class="result-box" id="resultBox4">
     <div class="result-item"><span class="result-label">Total Invested</span><span class="result-value" id="lumpInvested">—</span></div>
     <div class="result-item"><span class="result-label">Maturity Value</span><span class="result-value" id="lumpMaturity">—</span></div>
     <div class="result-item"><span class="result-label">Wealth Gained</span><span class="result-value" id="lumpGain">—</span></div>
   </div>
   <div class="buttons-row">
-    <button class="share-btn" onclick="shareResults(4)">Share Result</button>
-    <button class="reset-btn" onclick="resetForm('tab4')">Reset</button>
+    <button class="share-btn" onclick="shareResults(4)">📤 Share</button>
+    <button class="export-img-btn" onclick="exportAsImage(4)">🖼️ Image</button>
+    <button class="export-pdf-btn" onclick="exportAsPDF(4)">📄 PDF</button>
+    <button class="reset-btn" onclick="resetForm('tab4')">🔄 Reset</button>
   </div>
 </div>
 
 </div>
 <div class="toast" id="toast"></div>
 
-<!-- Scripts: order matters -->
 <script src="./js/utils.js" defer></script>
 <script src="./js/theme.js" defer></script>
 <script src="./js/charts.js" defer></script>
 <script src="./js/calc.js" defer></script>
+<script src="./js/export.js" defer></script>
 <script src="./js/share.js" defer></script>
 <script src="./js/tabs.js" defer></script>
+<script src="./js/pwa.js" defer></script>
 <script src="./js/app.js" defer></script>
 </body>
-  </html>
+</html>
