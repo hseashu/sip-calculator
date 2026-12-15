@@ -15,26 +15,34 @@
         labels: ['Invested', 'Returns'],
         datasets: [{
           data: [invested, gain],
-          backgroundColor: ['#a5b4fc', '#6366f1'],
+          backgroundColor: ['#a78bfa', '#7c3aed'],
           borderColor: isDark ? '#1e293b' : '#fff',
-          borderWidth: 2,
-          hoverOffset: 8
+          borderWidth: 3,
+          hoverOffset: 10
         }]
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        cutout: '62%',
+        cutout: '65%',
+        animation: { animateRotate: true, animateScale: true, duration: 800 },
         plugins: {
           legend: {
             position: 'bottom',
             labels: {
               color: isDark ? '#cbd5e1' : '#475569',
-              padding: 14,
-              font: { weight: '600' }
+              padding: 16,
+              font: { weight: '700', size: 12 },
+              usePointStyle: true,
+              pointStyle: 'circle'
             }
           },
           tooltip: {
+            backgroundColor: 'rgba(15, 23, 42, 0.95)',
+            padding: 12,
+            cornerRadius: 8,
+            titleFont: { weight: '700' },
+            bodyFont: { weight: '600' },
             callbacks: {
               label: (c) => `${c.label}: ${window.formatCompact(c.raw)}`
             }
@@ -44,7 +52,6 @@
     });
   };
 
-  // Called from theme.js when theme flips
   window.refreshChart = function () {
     const active = document.querySelector('.tab-btn.active');
     if (active && active.dataset.tab === '1') {
