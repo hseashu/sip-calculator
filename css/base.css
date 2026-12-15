@@ -1,0 +1,40 @@
+:root {
+  --gradient-bg: linear-gradient(135deg, #e0f2fe 0%, #c7d2fe 100%);
+  --gradient-card: linear-gradient(145deg, #ffffffdd 0%, #f0f9ffcc 100%);
+  --gradient-btn: linear-gradient(90deg, #6366f1 0%, #8b5cf6 100%);
+  --gradient-accent: linear-gradient(90deg, #ec4899 0%, #f43f5e 100%);
+  --text: #0f172a;
+  --text-soft: #475569;
+  --gray: #64748b;
+  --border: rgba(226,232,240,0.8);
+  --shadow: 0 12px 32px rgba(99,102,241,0.18);
+  --radius: 14px;
+  --input-bg: rgba(255,255,255,0.4);
+  --chart-grid: rgba(148,163,184,0.2);
+}
+
+[data-theme="dark"] {
+  --gradient-bg: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+  --gradient-card: linear-gradient(145deg, #1e293bdd 0%, #0f172acc 100%);
+  --text: #f1f5f9;
+  --text-soft: #cbd5e1;
+  --gray: #94a3b8;
+  --border: rgba(51,65,85,0.8);
+  --shadow: 0 12px 32px rgba(0,0,0,0.4);
+  --input-bg: rgba(30,41,59,0.6);
+  --chart-grid: rgba(148,163,184,0.15);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--gradient-bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 14px 10px;
+  transition: background .3s ease, color .3s ease;
+}
+
+.container { max-width: 960px; margin: 0 auto; }
