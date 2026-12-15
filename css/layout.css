@@ -2,14 +2,15 @@ header {
   position: relative;
   background: var(--card-bg);
   border-radius: var(--radius-lg);
-  padding: 22px 16px 26px;
+  padding: 64px 16px 28px;
   margin-bottom: 24px;
   box-shadow: var(--shadow);
   border: 1px solid var(--card-border);
   text-align: center;
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
   animation: slideDown 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
 }
 
 @keyframes slideDown {
@@ -19,12 +20,13 @@ header {
 
 .header-top {
   position: absolute;
-  top: 12px;
-  left: 12px;
-  right: 12px;
+  top: 14px;
+  left: 14px;
+  right: 14px;
   display: flex;
   justify-content: space-between;
   pointer-events: none;
+  z-index: 2;
 }
 .header-top .icon-btn { pointer-events: auto; }
 
@@ -32,18 +34,21 @@ header {
   width: 42px; height: 42px;
   border-radius: 50%;
   border: 1px solid var(--card-border);
-  background: var(--input-bg);
+  background: var(--card-bg);
   color: var(--text);
   font-size: 1.15rem;
   cursor: pointer;
   display: grid;
   place-items: center;
   transition: var(--transition);
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  box-shadow: var(--shadow-sm);
+  z-index: 2;
 }
 .icon-btn:hover {
   transform: rotate(15deg) scale(1.08);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow);
   border-color: var(--primary);
 }
 .install-btn {
@@ -59,6 +64,8 @@ header {
 }
 
 h1 {
+  position: relative;
+  z-index: 1;
   font-size: clamp(1.9rem, 7vw, 2.7rem);
   font-weight: 900;
   background: var(--gradient-btn);
@@ -88,19 +95,36 @@ h1 {
   margin-bottom: 22px;
   box-shadow: var(--shadow);
   border: 1px solid var(--card-border);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
   animation: slideDown 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.1s both;
+  position: relative;
 }
 .tabs::-webkit-scrollbar { display: none; }
 
+.tabs::after {
+  content: '';
+  position: sticky;
+  right: 0;
+  top: 0;
+  width: 28px;
+  align-self: stretch;
+  background: linear-gradient(to right, transparent, var(--card-bg));
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
 .tab-btn {
-  flex: 1 0 auto;
-  padding: 15px 14px;
+  flex: 0 0 auto;
+  min-width: 96px;
+  scroll-snap-align: start;
+  padding: 14px 16px;
   border: none;
   background: transparent;
-  font-size: clamp(0.84rem, 3vw, 0.96rem);
+  font-size: 0.9rem;
   font-weight: 700;
   color: var(--gray);
   cursor: pointer;
@@ -133,8 +157,8 @@ h1 {
   padding: 22px;
   margin-bottom: 22px;
   border: 1px solid var(--card-border);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
   animation: fadeInUp 0.5s ease both;
 }
 @keyframes fadeInUp {
@@ -172,6 +196,7 @@ button {
   position: relative;
   overflow: hidden;
   letter-spacing: -0.01em;
+  color: #fff;
 }
 button::before {
   content: '';
@@ -188,19 +213,23 @@ button:hover {
 }
 button:active { transform: translateY(0) scale(0.98); }
 
-.reset-btn { background: var(--gradient-btn); color: #fff; }
-.share-btn { background: var(--gradient-accent); color: #fff; }
+.reset-btn { background: var(--gradient-btn); }
+.share-btn { background: var(--gradient-accent); }
 
 @media (max-width: 480px) {
   body { padding: 12px 10px 30px; }
-  header { padding: 20px 12px 24px; }
+  header { padding: 60px 12px 24px; }
   h1 { font-size: 2rem; }
-  .tab-btn { font-size: 0.8rem !important; padding: 13px 6px !important; }
+  .tab-btn {
+    font-size: 0.82rem;
+    padding: 13px 12px;
+    min-width: 88px;
+  }
   .card { padding: 16px; }
   .buttons-row { gap: 8px; }
   button { min-width: calc(50% - 4px); padding: 12px 8px; font-size: 0.88rem; }
 }
 @media (max-width: 380px) {
-  .tab-btn { font-size: 0.76rem !important; padding: 12px 4px !important; }
+  .tab-btn { font-size: 0.78rem; padding: 12px 10px; min-width: 80px; }
   button { font-size: 0.84rem; padding: 11px 6px; }
 }
