@@ -113,7 +113,7 @@ window.__buildExportCard = function (tab) {
           Generated on ${date}
         </div>
         <div style="text-align:center;font-size:11px;color:${softColor};margin-top:6px;">
-          siptechashu.blogspot.com
+          sip-calculator-ashu.pages.dev
         </div>
       </div>
       <div style="text-align:center;font-size:10px;color:${softColor};margin-top:14px;font-style:italic;">
