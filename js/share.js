@@ -32,7 +32,7 @@ window.shareResults = async function (tab) {
     message += `Gain: ${document.getElementById('lumpGain').textContent}\n`;
   }
 
-  message += '\nhttps://siptechashu.blogspot.com/';
+  message += '\nhttps://sip-calculator-ashu.pages.dev';
 
   if (navigator.share) {
     try {
